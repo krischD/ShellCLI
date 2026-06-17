@@ -1,0 +1,6 @@
+<!-- Qt 资源文件。main.qml 通过 qrc 加载，不走 QML_FILES 避免 qmlcachegen 路径问题 -->
+<RCC>
+    <qresource prefix="/qt/qml/ShellCLI/qml/">
+        <file alias="main.qml">../../qml/main.qml</file>
+    </qresource>
+</RCC>

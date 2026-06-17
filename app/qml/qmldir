@@ -1,0 +1,2 @@
+# QML 文件放在子目录 qml/ 下，需要 qmldir 声明。
+module ShellCLI
