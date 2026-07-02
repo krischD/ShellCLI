@@ -6,6 +6,27 @@ set(CMAKE_AUTOMOC ON)
 # qt_add_executable 定义可执行目标，直接生成 .exe
 qt_add_executable(ShellCLIApp
     main.cpp
+    IO/HAL_Driver.h
+    IO/FrameConfig.h
+    IO/FrameReader.cpp
+    IO/FrameReader.h
+    IO/DeviceManager.cpp
+    IO/DeviceManager.h
+    IO/ConnectionManager.cpp
+    IO/ConnectionManager.h
+    IO/Drivers/UART.cpp
+    IO/Drivers/UART.h
+    IO/Drivers/Network.cpp
+    IO/Drivers/Network.h
+    Data/IFrameDetector.h
+    Data/EndDelimiterDetector.cpp
+    Data/EndDelimiterDetector.h
+    UI/TerminalWidget.cpp
+    UI/TerminalWidget.h
+    UI/TerminalViewModel.cpp
+    UI/TerminalViewModel.h
+    UI/ConnectionViewModel.cpp
+    UI/ConnectionViewModel.h
 )
 
 # QML 模块注册：与 qt_add_qml_module 等效，但不绑定到单个 target 的构建类型（exe vs dll）
@@ -20,16 +41,18 @@ qt_add_qml_module(ShellCLIApp
 # 链接 Qt6 模块，均为顶层 find_package 创建的 imported target
 # PRIVATE 表示链接库只对 ShellCLIApp 可见，不传播给依赖它的其他目标
 target_link_libraries(ShellCLIApp PRIVATE
-    Qt6::Core             # 事件循环、QObject、QString、信号槽等基础设施
-    Qt6::Qml              # QML 引擎和 JavaScript 运行时
-    Qt6::Quick            # Qt Quick 场景图渲染
-    Qt6::QuickControls2   # Button、TextField、ComboBox 等预定义 QML 控件
-    Qt6::SerialPort       # QSerialPort、QSerialPortInfo 串口通信
-    Qt6::Network          # QTcpSocket、QUdpSocket 网络通信
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
+    Qt6::QuickControls2
+    Qt6::QuickLayouts
+    Qt6::SerialPort
+    Qt6::Network
 )
 
 # 启用严格编译器警告（定义在 cmake/CompilerWarnings.cmake）
 set_project_warnings(ShellCLIApp)
 
 # WIN32_EXECUTABLE FALSE：Windows 下保留控制台窗口，qDebug 输出可见
-set_target_properties(ShellCLIApp PROPERTIES WIN32_EXECUTABLE FALSE)
+set_target_properties(ShellCLIApp PROPERTIES WIN32_EXECUTABLE TRUE)

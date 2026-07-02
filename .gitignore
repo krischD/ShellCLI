@@ -1,0 +1,42 @@
+# Build
+build/
+build2/
+build_rel/
+build_debug/
+
+# Release
+release/
+
+# IDE
+.vscode/
+.idea/
+*.user
+
+# Codegraph
+.codegraph/
+
+# Qt generated
+*.qmlc
+*.jsc
+moc_*.cpp
+qrc_*.cpp
+.qmlls.ini
+.qt/
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+.ninja_*
+
+# Test
+Testing/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

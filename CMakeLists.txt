@@ -8,6 +8,9 @@ cmake_minimum_required(VERSION 3.20)
 # - 使用的编程语言：C++(跳过C编译器的检查)
 project(ShellCLI VERSION 0.1.0 LANGUAGES CXX)
 
+# 生成 compile_commands.json，供 IDE/编辑器 IntelliSense 使用
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 # C++标准设置三部曲
 # 1. 要求所有目标使用C++20
 set(CMAKE_CXX_STANDARD 20)
@@ -25,8 +28,8 @@ include(cmake/CompilerWarnings.cmake)
 # REQUIRED表示如果没有找到这些模块, CMake会报错并停止配置过程
 # COMPONENTS指定了需要的Qt模块, 包括Core、Qml、Quick、QuickControls2、
 # SerialPort和Network, 这些模块提供了不同的功能, 如核心功能、QML支持、快速开发控件、串口通信和网络功能
-find_package(Qt6 REQUIRED COMPONENTS 
-    Core Qml Quick QuickControls2 SerialPort Network
+find_package(Qt6 REQUIRED COMPONENTS
+    Core Gui Qml Quick QuickControls2 QuickLayouts SerialPort Network
 )
 
 # 显式声明 Qt6.8+ QML 策略

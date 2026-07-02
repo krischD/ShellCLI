@@ -29,3 +29,30 @@ include(GoogleTest)
 #     3. 支持CTest的--parallel、--rerun-failed、--output-on-failure等特性
 #     4. 失败时自动打印测试输出
 gtest_discover_tests(TestDummy)
+
+# TestCircularBuffer — 环形缓冲区单元测试
+add_executable(TestCircularBuffer
+    TestCircularBuffer.cpp
+    ${CMAKE_SOURCE_DIR}/app/src/IO/CircularBuffer.h   # 列入头文件，使 IDE 可见
+)
+# ${CMAKE_SOURCE_DIR}/app/src 加到 include path，让 #include "IO/CircularBuffer.h" 能匹配
+target_include_directories(TestCircularBuffer PRIVATE ${CMAKE_SOURCE_DIR}/app/src)
+target_link_libraries(TestCircularBuffer PRIVATE
+    Qt6::Core           # QByteArray
+    GTest::gtest_main   # Google Test 框架 + main()
+)
+set_project_warnings(TestCircularBuffer)
+gtest_discover_tests(TestCircularBuffer)
+
+# TestEndDelimiterDetector — 分隔符帧检测单元测试
+add_executable(TestEndDelimiterDetector
+    TestEndDelimiterDetector.cpp
+    ${CMAKE_SOURCE_DIR}/app/src/Data/EndDelimiterDetector.cpp
+)
+target_include_directories(TestEndDelimiterDetector PRIVATE ${CMAKE_SOURCE_DIR}/app/src)
+target_link_libraries(TestEndDelimiterDetector PRIVATE
+    Qt6::Core           # QByteArray
+    GTest::gtest_main   # Google Test 框架 + main()
+)
+set_project_warnings(TestEndDelimiterDetector)
+gtest_discover_tests(TestEndDelimiterDetector)
